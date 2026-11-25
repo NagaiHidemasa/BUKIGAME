@@ -105,7 +105,7 @@ void UpdatePlayer()
 
 void DrawPlayer()
 {
-	if (!g_PlayerData.active) return;
+	if (!g_PlayerData.active)return;
 
 	CameraData camera = GetCamera();
 

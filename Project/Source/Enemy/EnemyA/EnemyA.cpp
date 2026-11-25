@@ -20,6 +20,9 @@ void InitEnemyA()
 		enemy->HP = 0;
 		enemy->move.x = 0;
 		enemy->move.y = 0;
+		enemy->DrawA = false;
+		enemy->countA = 0;
+		enemy->damageA = 0;
 	}
 }
 
@@ -214,7 +217,7 @@ void UpdateEnemyA()
 	for (int i = 0; i < ENEMY_A_MAX; i++, enemy++) {
 		if (!enemy->active)
 		{
-			return;
+			continue;
 		}
 
 		enemy->pos.x += enemy->move.x;
@@ -237,7 +240,7 @@ void DrawEnemyA()
 	{
 		if (!enemy->active)
 		{
-			return;
+			continue;
 		}
 
 		if (enemy->directionA == 1)
@@ -268,11 +271,6 @@ EnemyAData* GetEnemyAData()
 EnemyAHandle GetEnemyAHandle()
 {
 	return g_EnemyAHandle;
-}
-
-void EnemyAHitEnemyA()
-{
-
 }
 
 

@@ -7,7 +7,8 @@ struct OnoData
 	int oatacW;
 	int oatacH;
 	bool Onodirection;
-	bool atact;
+	int atact;
+	bool atkani;
 	float count;
 	float atac;
 };

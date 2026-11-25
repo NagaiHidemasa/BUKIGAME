@@ -14,9 +14,12 @@ enum EnemyType
 struct EnemyAData
 {
 	bool active;
+	bool DrawA;
 	int HP;
 	int muteki;
 	int directionA;
+	int damageA;
+	int countA;
 	VECTOR move;
 	VECTOR pos;
 };
