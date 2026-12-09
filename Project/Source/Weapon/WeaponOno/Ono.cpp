@@ -13,7 +13,7 @@ void InitOno()
 {
 	g_OnoData.totu = 0;
 	g_OnoData.count = 0;
-	g_OnoData.atac = 0;
+	g_OnoData.atac = 10;
 	g_OnoData.atact = 0;
 	g_OnoData.Onodirection = true;
 }
@@ -51,7 +51,7 @@ void UpdateOno()
 	PlayerData* player = GetPlayer();
 	g_OnoData.count++;
 
-	if (g_OnoData.count >= 70)
+	if (g_OnoData.count >= 60)
 	{
 		g_OnoData.atkani = true;
 		g_OnoData.count = 0;
@@ -102,7 +102,10 @@ void DrawOno()
 	}
 	*/
 
+	DrawFormatString(300, 300, GetColor(255, 255, 255), "%d", g_OnoData.count);
+
 }
+
 
 void FinOno()
 {

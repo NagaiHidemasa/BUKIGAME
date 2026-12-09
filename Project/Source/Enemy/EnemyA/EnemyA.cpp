@@ -252,6 +252,22 @@ void DrawEnemyA()
 			DrawGraph(enemy->pos.x - camera.pos.x, enemy->pos.y - camera.pos.y, g_EnemyAHandle.Right, TRUE);
 		}
 	}
+
+	EnemyAData* enemyy = g_EnemyAData;
+
+	for (int i = 0; i < ENEMY_A_MAX; i++, enemyy++)
+	{
+		if (enemyy->DrawA==true)
+		{
+			DrawFormatString(enemyy->pos.x - camera.pos.x + 10, enemyy->pos.y - camera.pos.y - 30, GetColor(200, 0, 0), "%d", enemyy->damageA);
+			enemyy->countA++;
+			if (enemyy->countA >= 60)
+			{
+				enemyy->DrawA = false;
+				enemyy->countA = 0;
+			}
+		}
+	}
 }
 
 void FinEnemyA()
@@ -289,6 +305,9 @@ void SpawnA(float x, float y)
 
 			enemy->move.x = 0.0f;
 			enemy->move.y = 0.0f;
+
+			enemy->damageA = 0;
+			enemy->DrawA = false;
 
 			break;
 		}

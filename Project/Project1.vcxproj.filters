@@ -55,6 +55,12 @@
     <Filter Include="Source\Weapon\WeaponOno">
       <UniqueIdentifier>{adf586c5-34ad-45e0-8c43-19b4ace9c778}</UniqueIdentifier>
     </Filter>
+    <Filter Include="Source\Item">
+      <UniqueIdentifier>{a4ef45ac-f885-4b8a-84ad-8cb0de3b5f00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Item\Drop">
+      <UniqueIdentifier>{add081c1-cb19-48e5-93d4-2fc3b96f6b92}</UniqueIdentifier>
+    </Filter>
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Source\Main.cpp">
@@ -113,6 +119,12 @@
     </ClCompile>
     <ClCompile Include="Source\Weapon\WeaponOno\Ono.cpp">
       <Filter>Source\Weapon\WeaponOno</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Item\Drop\BukiD.cpp">
+      <Filter>Source\Item\Drop</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Item\ItemManager.cpp">
+      <Filter>Source\Item</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -181,6 +193,12 @@
     </ClInclude>
     <ClInclude Include="Source\Weapon\WeaponOno\Ono.h">
       <Filter>Source\Weapon\WeaponOno</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Item\Drop\BukiD.h">
+      <Filter>Source\Item\Drop</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Item\ItemManager.h">
+      <Filter>Source\Item</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

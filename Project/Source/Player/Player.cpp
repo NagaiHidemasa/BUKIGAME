@@ -34,6 +34,7 @@ void LoadPlayer()
 	g_handle.left= LoadGraph("Data/Player/PlayerLeft.png");
 	g_handle.right = LoadGraph("Data/Player/PlayerRight.png");
 	g_handle.bac= LoadGraph("Data/Player/PlayerBac.png");
+	g_handle.hit = LoadGraph("Data/Player/PlayerHit.png");
 }
 
 void StartPlayer()
@@ -41,7 +42,7 @@ void StartPlayer()
 	g_PlayerData.active = true;
 	g_PlayerData.HP = 100;
 	g_PlayerData.have = 1;
-	g_PlayerData.ATK = 100;
+	g_PlayerData.ATK = 1;
 }
 
 void StepPlayer()
@@ -88,6 +89,8 @@ void StepPlayer()
 	}
 }
 
+int PlayerHitTimer = 0;//被弾エフェクト用
+
 void UpdatePlayer()
 {
 	BUKIChangeTiime++;
@@ -101,6 +104,17 @@ void UpdatePlayer()
 
 	g_PlayerData.pos.x += g_PlayerData.move.x;
 	g_PlayerData.pos.y += g_PlayerData.move.y;
+
+	
+
+	if (g_PlayerData.hitflg == true) 
+	{	
+		PlayerHitTimer++;
+		if (PlayerHitTimer >= 9)
+		{
+			g_PlayerData.hitflg = false;
+		}
+	}
 }
 
 void DrawPlayer()
@@ -131,6 +145,30 @@ void DrawPlayer()
 	DrawFormatString(0, 0, GetColor(255, 255, 255), "レベル %d",g_PlayerData.Level);
 	DrawFormatString(0, 100, GetColor(255, 255, 255), "HP %d", g_PlayerData.HP);
 
+	if (g_PlayerData.hitflg == true) 
+	{
+		int srcX = 0;
+		int haniX = 0;
+		if (PlayerHitTimer < 3)
+		{
+			srcX = 0;
+			haniX = 30;
+		}
+		else if (PlayerHitTimer < 6)
+		{
+			srcX = 40;
+			haniX = 60;
+
+		}
+		else if (PlayerHitTimer < 9)
+		{
+			srcX = 100;
+			haniX = 80;
+		}
+
+		DrawRectGraph(g_PlayerData.pos.x - camera.pos.x, g_PlayerData.pos.y-10 - camera.pos.y, srcX, 0, haniX, 86, g_handle.hit, TRUE, FALSE);
+	}
+
 }
 
 void FinPlayer()
@@ -150,4 +188,6 @@ Handle GetHandle()
 void PlayerHitEnemy()
 {
 	g_PlayerData.HP--;
+	g_PlayerData.hitflg = true;
+	PlayerHitTimer = 0;
 }

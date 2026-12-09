@@ -4,6 +4,7 @@
 struct PlayerData
 {
 	bool active;
+	bool hitflg;
 	int Level;
 	int HP;
 	int experience;
@@ -21,6 +22,7 @@ struct Handle
 	int left;
 	int right;
 	int bac;
+	int hit;
 };
 
 void InitPlayer();
